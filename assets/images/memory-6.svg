@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Always and Forever memory placeholder">
+  <defs>
+    <linearGradient id="bg6" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F8BBD0"/>
+      <stop offset="50%" stop-color="#FFE5D9"/>
+      <stop offset="100%" stop-color="#FCE4EC"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg6)"/>
+  <circle cx="265" cy="240" r="68" fill="none" stroke="#D81B60" stroke-opacity="0.45" stroke-width="5"/>
+  <circle cx="335" cy="240" r="68" fill="none" stroke="#E91E63" stroke-opacity="0.45" stroke-width="5"/>
+  <path d="M300 264 C272 246 262 225 277 212 C289 202 300 215 300 225 C300 215 311 202 323 212 C338 225 328 246 300 264Z" fill="#D81B60" fill-opacity="0.6"/>
+  <text x="300" y="470" text-anchor="middle" font-family="Georgia, serif" font-size="26" fill="#880E4F" opacity="0.75">Memory Photo 06</text>
+  <text x="300" y="505" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#AD1457" opacity="0.6">Replace in assets/images/</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="First Spark memory placeholder">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FCE4EC"/>
+      <stop offset="55%" stop-color="#FFDCE5"/>
+      <stop offset="100%" stop-color="#FFE5D9"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="50%" cy="42%" r="45%">
+      <stop offset="0%" stop-color="#FFF9FA" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#FCE4EC" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg1)"/>
+  <circle cx="300" cy="255" r="220" fill="url(#glow1)"/>
+  <g transform="translate(300 250)">
+    <path d="M0 78 C-98 18 -136 -56 -84 -102 C-42 -138 0 -92 0 -58 C0 -92 42 -138 84 -102 C136 -56 98 18 0 78Z" fill="#E91E63" fill-opacity="0.22" stroke="#D81B60" stroke-width="3"/>
+    <path d="M0 48 C-62 10 -86 -36 -53 -65 C-27 -88 0 -58 0 -36 C0 -58 27 -88 53 -65 C86 -36 62 10 0 48Z" fill="#E91E63" fill-opacity="0.55"/>
+  </g>
+  <circle cx="150" cy="145" r="6" fill="#D81B60" fill-opacity="0.35"/>
+  <circle cx="458" cy="175" r="8" fill="#E91E63" fill-opacity="0.25"/>
+  <circle cx="430" cy="390" r="5" fill="#D81B60" fill-opacity="0.35"/>
+  <text x="300" y="470" text-anchor="middle" font-family="Georgia, serif" font-size="26" fill="#880E4F" opacity="0.75">Memory Photo 01</text>
+  <text x="300" y="505" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#AD1457" opacity="0.6">Replace in assets/images/</text>
+</svg>

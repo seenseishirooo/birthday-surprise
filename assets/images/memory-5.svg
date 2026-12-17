@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Sweet Escape memory placeholder">
+  <defs>
+    <linearGradient id="bg5" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF9FA"/>
+      <stop offset="50%" stop-color="#FCE4EC"/>
+      <stop offset="100%" stop-color="#F8BBD0"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg5)"/>
+  <rect x="175" y="140" width="250" height="200" rx="22" fill="#FFF9FA" fill-opacity="0.75" stroke="#E91E63" stroke-opacity="0.35" stroke-width="3"/>
+  <circle cx="255" cy="215" r="24" fill="#FFE5D9"/>
+  <path d="M195 315 L265 245 L320 292 L360 258 L405 315 Z" fill="#E91E63" fill-opacity="0.28"/>
+  <text x="300" y="470" text-anchor="middle" font-family="Georgia, serif" font-size="26" fill="#880E4F" opacity="0.75">Memory Photo 05</text>
+  <text x="300" y="505" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#AD1457" opacity="0.6">Replace in assets/images/</text>
+</svg>

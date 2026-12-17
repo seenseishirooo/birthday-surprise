@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Surprise</title>
+    <meta name="description" content="">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="is-countdown-only">
+    <!-- Ambient Cherry Blossom Petals & Floating Hearts Canvas -->
+    <canvas id="petalCanvas" class="ambient-canvas" aria-hidden="true"></canvas>
+
+    <!-- ==================================================================
+         COUNTDOWN LOCK SCREEN (Visible before January 2, 2027)
+         ================================================================== -->
+    <main id="countdownLockView" class="single-screen-shell lock-shell">
+        <section class="countdown-lock-card glass-card" aria-label="Birthday countdown">
+            <div class="lock-seal" aria-hidden="true">&#10084;</div>
+            <p id="lockEyebrow" class="eyebrow"></p>
+            <h1 id="lockTitle" class="hero-title"></h1>
+            <p id="lockSubtitle" class="hero-subtitle"></p>
+
+            <div class="countdown-grid" role="timer" aria-live="polite">
+                <div class="time-box">
+                    <span id="cdDays" class="time-value">00</span>
+                    <span class="time-label">Days</span>
+                </div>
+                <div class="time-box">
+                    <span id="cdHours" class="time-value">00</span>
+                    <span class="time-label">Hours</span>
+                </div>
+                <div class="time-box">
+                    <span id="cdMinutes" class="time-value">00</span>
+                    <span class="time-label">Minutes</span>
+                </div>
+                <div class="time-box">
+                    <span id="cdSeconds" class="time-value">00</span>
+                    <span class="time-label">Seconds</span>
+                </div>
+            </div>
+
+            <p id="lockForBadge" class="hero-for-badge"></p>
+            <p id="lockNote" class="lock-note"></p>
+        </section>
+    </main>
+
+    <!-- ==================================================================
+         UNLOCKED BIRTHDAY EXPERIENCE (Single-Screen Tabbed App)
+         ================================================================== -->
+    <div id="unlockedAppView" class="unlocked-app-view" hidden>
+        <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+        <audio id="bgMusic" loop preload="metadata">
+            <source id="bgMusicSource" src="" type="audio/mpeg">
+        </audio>
+
+        <!-- Pre-Entry / Greeting Overlay (Audio Trigger) -->
+        <div id="entryOverlay" class="entry-overlay" role="dialog" aria-modal="true" aria-labelledby="overlayTitle">
+            <div class="entry-backdrop-glow" aria-hidden="true"></div>
+            <div class="entry-card glass-card">
+                <div class="gift-envelope" aria-hidden="true">
+                    <div class="envelope-aura"></div>
+                    <div class="envelope-body">
+                        <div class="envelope-flap"></div>
+                        <div class="wax-seal">
+                            <span class="seal-heart">&#10084;</span>
+                        </div>
+                    </div>
+                </div>
+
+                <p id="overlayEyebrow" class="eyebrow"></p>
+                <h1 id="overlayTitle" class="entry-headline"></h1>
+                <p id="overlaySubtext" class="entry-subtext"></p>
+
+                <button id="openGiftBtn" class="btn-glow" type="button">
+                    <span class="btn-sparkle" aria-hidden="true">&#10022;</span>
+                    <span id="openGiftBtnText"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Floating Music Player -->
+        <aside id="musicPlayer" class="music-player glass-card" aria-label="Background music player">
+            <button id="musicToggleBtn" class="music-toggle" type="button" aria-label="Play or pause music" aria-pressed="false">
+                <span class="vinyl-disc" aria-hidden="true">
+                    <span class="vinyl-center"></span>
+                </span>
+            </button>
+            <div class="music-meta">
+                <span id="musicTitle" class="music-title"></span>
+                <span id="musicStatus" class="music-artist"></span>
+            </div>
+            <div class="music-bars" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+            </div>
+        </aside>
+
+        <!-- Single-Screen App Shell -->
+        <div class="single-screen-shell">
+            <!-- Top Navigation Tabs -->
+            <nav class="tab-nav glass-card" aria-label="Birthday surprise sections">
+                <div id="tabNavList" class="tab-nav-list" role="tablist"></div>
+            </nav>
+
+            <!-- Central Single-Screen Viewport Stage -->
+            <main id="mainContent" class="stage-viewport">
+                <!-- TAB 1: Home / Celebration Hub -->
+                <section id="panel-home" class="tab-panel is-active" role="tabpanel" aria-labelledby="tab-btn-home">
+                    <div class="stage-card glass-card home-hub-card">
+                        <div class="hero-ornament" aria-hidden="true">&#10047; &#10084; &#10047;</div>
+                        <p id="celebrationEyebrow" class="eyebrow"></p>
+                        <h2 id="celebrationHeadline" class="celebration-title"></h2>
+                        <p id="celebrationSubtitle" class="hero-subtitle"></p>
+
+                        <div class="home-actions-row">
+                            <button id="replayConfettiBtn" class="btn-soft" type="button">
+                                &#10024; Celebrate Again
+                            </button>
+                        </div>
+
+                        <div id="hubGrid" class="hub-grid"></div>
+                    </div>
+                </section>
+
+                <!-- TAB 2: Interactive Love Letter -->
+                <section id="panel-letter" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-letter" hidden>
+                    <div class="stage-card glass-card">
+                        <header class="panel-header">
+                            <p id="letterEyebrow" class="eyebrow"></p>
+                            <h2 id="letterTitle" class="panel-title"></h2>
+                        </header>
+
+                        <div class="letter-stage">
+                            <button id="letterTrigger" class="letter-sealed glass-card" type="button" aria-expanded="false" aria-controls="letterPaper">
+                                <span class="sealed-badge" aria-hidden="true">&#10084;</span>
+                                <span id="letterPrompt" class="sealed-prompt"></span>
+                            </button>
+
+                            <article id="letterPaper" class="letter-paper glass-card is-hidden" aria-live="polite">
+                                <div class="letter-glow-border" aria-hidden="true"></div>
+                                <p id="letterSalutation" class="letter-salutation"></p>
+                                <div id="letterBody" class="letter-body"></div>
+                                <div id="letterSignature" class="letter-signature is-hidden">
+                                    <span id="letterSignOff" class="sign-off"></span>
+                                    <span id="letterSender" class="sender-name"></span>
+                                </div>
+                                <div class="letter-actions">
+                                    <button id="letterSkipBtn" class="btn-link" type="button">Show Full Letter</button>
+                                    <button id="letterReplayBtn" class="btn-link is-hidden" type="button">Replay Typing</button>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 3: Our Memories Gallery -->
+                <section id="panel-memories" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-memories" hidden>
+                    <div class="stage-card glass-card">
+                        <header class="panel-header">
+                            <p class="eyebrow">Moments Kept Close</p>
+                            <h2 class="panel-title">Our Memories</h2>
+                        </header>
+
+                        <div id="polaroidGrid" class="polaroid-grid"></div>
+                    </div>
+                </section>
+
+                <!-- TAB 4: Reasons Why I Love You / Surprise Jar -->
+                <section id="panel-reasons" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-reasons" hidden>
+                    <div class="stage-card glass-card jar-card">
+                        <div id="jarBurstZone" class="jar-burst-zone" aria-hidden="true"></div>
+
+                        <header class="panel-header">
+                            <p id="reasonsEyebrow" class="eyebrow"></p>
+                            <h2 id="reasonsTitle" class="panel-title"></h2>
+                            <p id="reasonsSubtitle" class="panel-subtitle"></p>
+                        </header>
+
+                        <div class="love-jar" aria-hidden="true">
+                            <div class="jar-lid"></div>
+                            <div class="jar-neck"></div>
+                            <div class="jar-glass">
+                                <span class="jar-heart h1">&#10084;</span>
+                                <span class="jar-heart h2">&#10084;</span>
+                                <span class="jar-heart h3">&#10084;</span>
+                                <span class="jar-heart h4">&#10084;</span>
+                                <span class="jar-heart h5">&#10084;</span>
+                            </div>
+                        </div>
+
+                        <div class="reason-display" aria-live="polite">
+                            <span id="reasonCounter" class="reason-counter">0 / 0</span>
+                            <p id="reasonText" class="reason-text"></p>
+                        </div>
+
+                        <button id="pickReasonBtn" class="btn-glow" type="button">
+                            <span aria-hidden="true">&#10084;</span>
+                            <span id="pickReasonBtnText"></span>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- TAB 5: Birthday Cake & Make a Wish -->
+                <section id="panel-wish" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-wish" hidden>
+                    <div class="stage-card glass-card cake-card">
+                        <header class="panel-header">
+                            <p id="cakeEyebrow" class="eyebrow"></p>
+                            <h2 id="cakeTitle" class="panel-title"></h2>
+                            <p id="cakeSubtitle" class="panel-subtitle"></p>
+                        </header>
+
+                        <div id="birthdayCake" class="birthday-cake" role="img" aria-label="Birthday cake with five glowing candles">
+                            <div class="candles-row">
+                                <div class="candle"><div class="flame"></div><div class="smoke"></div><div class="wick"></div><div class="candle-body"></div></div>
+                                <div class="candle"><div class="flame"></div><div class="smoke"></div><div class="wick"></div><div class="candle-body"></div></div>
+                                <div class="candle"><div class="flame"></div><div class="smoke"></div><div class="wick"></div><div class="candle-body"></div></div>
+                                <div class="candle"><div class="flame"></div><div class="smoke"></div><div class="wick"></div><div class="candle-body"></div></div>
+                                <div class="candle"><div class="flame"></div><div class="smoke"></div><div class="wick"></div><div class="candle-body"></div></div>
+                            </div>
+                            <div class="cake-tier tier-top">
+                                <div class="frosting-drips"></div>
+                            </div>
+                            <div class="cake-tier tier-bottom">
+                                <div class="frosting-drips"></div>
+                            </div>
+                            <div class="cake-plate"></div>
+                        </div>
+
+                        <div class="cake-controls">
+                            <button id="blowCandlesBtn" class="btn-glow" type="button"></button>
+                            <button id="relightCandlesBtn" class="btn-soft is-hidden" type="button"></button>
+                        </div>
+
+                        <div id="wishReveal" class="wish-reveal is-hidden" aria-live="polite">
+                            <h3 id="wishTitle" class="wish-title"></h3>
+                            <p id="wishMessage" class="wish-message"></p>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <footer class="single-screen-footer">
+                <span id="footerNote"></span>
+            </footer>
+        </div>
+
+        <!-- Lightbox Modal for Memories -->
+        <div id="lightboxModal" class="lightbox-modal is-hidden" role="dialog" aria-modal="true" aria-label="Memory photo viewer">
+            <div class="lightbox-backdrop" data-lightbox-close></div>
+            <div class="lightbox-dialog glass-card">
+                <button id="lightboxClose" class="lightbox-close" type="button" aria-label="Close memory">&times;</button>
+                <button id="lightboxPrev" class="lightbox-nav prev" type="button" aria-label="Previous memory">&#8249;</button>
+                <div class="lightbox-content">
+                    <img id="lightboxImg" src="" alt="">
+                    <div class="lightbox-meta">
+                        <span id="lightboxDate" class="polaroid-date"></span>
+                        <p id="lightboxCaption" class="lightbox-caption"></p>
+                    </div>
+                </div>
+                <button id="lightboxNext" class="lightbox-nav next" type="button" aria-label="Next memory">&#8250;</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="assets/js/app.js" defer></script>
+</body>
+</html>

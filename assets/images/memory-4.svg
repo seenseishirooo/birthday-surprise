@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Under the Stars memory placeholder">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FCE4EC"/>
+      <stop offset="100%" stop-color="#FFE5D9"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg4)"/>
+  <circle cx="300" cy="240" r="130" fill="#FFF9FA" fill-opacity="0.5"/>
+  <path d="M320 155 A85 85 0 1 0 385 280 A68 68 0 1 1 320 155Z" fill="#D81B60" fill-opacity="0.45"/>
+  <g fill="#E91E63" fill-opacity="0.55">
+    <path d="M185 180 L190 194 L204 199 L190 204 L185 218 L180 204 L166 199 L180 194 Z"/>
+    <path d="M415 160 L419 170 L429 174 L419 178 L415 188 L411 178 L401 174 L411 170 Z"/>
+    <path d="M235 315 L238 323 L246 326 L238 329 L235 337 L232 329 L224 326 L232 323 Z"/>
+  </g>
+  <text x="300" y="470" text-anchor="middle" font-family="Georgia, serif" font-size="26" fill="#880E4F" opacity="0.75">Memory Photo 04</text>
+  <text x="300" y="505" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#AD1457" opacity="0.6">Replace in assets/images/</text>
+</svg>
